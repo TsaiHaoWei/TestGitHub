@@ -1,7 +1,7 @@
 import CryptoJS from 'crypto-js';
 
 /// 密碼雜湊
-export const HashPassword123456789 = (password, serverKey) => {
+export const HashPassword = (password, serverKey) => {
   return CryptoJS.SHA256(password + serverKey).toString();
 };
 
@@ -11,7 +11,7 @@ export const generateGuid32 = () => {
 };
 
 // 產生 10 碼隨機密碼
-export const generateRandomPassword12345678 = () => {
+export const generateRandomPassword = () => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&";
   let password = "";
 
@@ -23,7 +23,7 @@ export const generateRandomPassword12345678 = () => {
 };
 
 // 產生 8 碼隨機註冊碼
-export const generateRandomRegister123 = () => {
+export const generateRandomRegister = () => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let register = "";
 

@@ -15,7 +15,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies
@@ -23,3 +23,11 @@ jobs:
 
       - name: Build Vite project
         run: npm run build
+
+      - name: Verify build output
+        run: |
+          ls -la dist/
+          echo "### Build Result" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Status: Build succeeded" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Output files:" >> "$GITHUB_STEP_SUMMARY"
+          ls -1 dist/ | sed 's/^/  - /' >> "$GITHUB_STEP_SUMMARY"

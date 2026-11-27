@@ -1,7 +1,7 @@
 import CryptoJS from 'crypto-js';
 
 /// 密碼雜湊
-export const HashPassword1234567 = (password, serverKey) => {
+export const HashPassword123456789 = (password, serverKey) => {
   return CryptoJS.SHA256(password + serverKey).toString();
 };
 

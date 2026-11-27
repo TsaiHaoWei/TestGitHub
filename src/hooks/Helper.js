@@ -23,7 +23,7 @@ export const generateRandomPassword12345678 = () => {
 };
 
 // 產生 8 碼隨機註冊碼
-export const generateRandomRegister012 = () => {
+export const generateRandomRegister123 = () => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
   let register = "";
 

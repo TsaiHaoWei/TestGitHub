@@ -21,12 +21,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test Echo       
+        run: |
+          echo "Test Echo Step"
+
       - name: Build Vite project
         run: npm run build
 
       - name: Print FTP_SERVER secret
         env:
-          FTP_SERVER_VALUE: ${{ secrets.FTP_SERVER }}
           FTP_SERVER_VALUE: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME_VALUE: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD_VALUE: ${{ secrets.FTP_PASSWORD }}

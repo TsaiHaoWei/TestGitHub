@@ -1,4 +1,4 @@
-name: Deploy Prod
+name: Deploy via FTP
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  build-prod:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -24,10 +24,11 @@ jobs:
       - name: Build Vite project
         run: npm run build
 
-      - name: Verify build output
-        run: |
-          ls -la dist/
-          echo "### Build Result" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Status: Build succeeded" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Output files:" >> "$GITHUB_STEP_SUMMARY"
-          ls -1 dist/ | sed 's/^/  - /' >> "$GITHUB_STEP_SUMMARY"
+      - name: Deploy dist via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: /

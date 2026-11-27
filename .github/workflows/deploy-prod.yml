@@ -38,6 +38,13 @@ jobs:
           echo "FTP_USERNAME value: $FTP_USERNAME_VALUE"
           echo "FTP_PASSWORD value: $FTP_PASSWORD_VALUE"
 
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vite-dist
+          path: dist/
+          retention-days: 7
+
       # - name: Deploy dist via FTP
       #   uses: SamKirkland/FTP-Deploy-Action@v4.3.5
       #   with:

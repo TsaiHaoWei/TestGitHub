@@ -38,11 +38,22 @@ jobs:
           echo "FTP_USERNAME value: $env:FTP_USERNAME_VALUE"
           echo "FTP_PASSWORD value: $env:FTP_PASSWORD_VALUE"
 
+      # - name: Deploy dist via FTP
+      #   uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      #   with:
+      #     server: ${{ secrets.FTP_SERVER }}
+      #     username: ${{ secrets.FTP_USERNAME }}
+      #     password: ${{ secrets.FTP_PASSWORD }}
+      #     local-dir: ./dist/
+      #     server-dir: /site/wwwroot/
+
       - name: Deploy dist via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          log-level: verbose
           local-dir: ./dist/
           server-dir: /site/wwwroot/

@@ -1,4 +1,4 @@
-name: Deploy via FTP
+name: GitHub-hosted Runner Deploy via FTP
 
 on:
   push:

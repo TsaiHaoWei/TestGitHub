@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  selfhosted Runner build-and-deploy:
+  build-and-deploy:
     runs-on: self-hosted
     steps:
       - name: Checkout code

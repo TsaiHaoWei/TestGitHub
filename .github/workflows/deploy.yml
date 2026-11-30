@@ -1,4 +1,4 @@
-name: Deploy via FTP
+name: Self-hosted Runner Deploy via FTP
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  build-and-deploy:
+  self-hosted Runner build-and-deploy:
     runs-on: self-hosted
     steps:
       - name: Checkout code
@@ -45,4 +45,4 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: /
+          server-dir: /site/wwwroot/

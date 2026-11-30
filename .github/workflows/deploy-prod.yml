@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  GitHub-hosted build-and-deploy:
+  GitHubhosted build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Test1130_branch01() {
+export default function Test1130_branch02() {
   const [value, setValue] = useState("");
 
   return (
